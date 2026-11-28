@@ -35,4 +35,16 @@ def small_yaw_to_base(point_small, big_yaw, small_yaw, small_offset, big_offset)
     p_L = Rz(small_yaw) p_S + small_offset
     p_B = Rz(big_yaw) p_L + big_offset
     """
-    raise NotImplementedError("请完成小 yaw 到大 yaw、底盘的连续变换")
+    xs, ys, zs = point_small
+
+    xl, yl = rotate2d(xs, ys, small_yaw)
+    xl += small_offset[0]
+    yl += small_offset[1]
+    zl = zs + small_offset[2]
+
+    xb, yb = rotate2d(xl, yl, big_yaw)
+    xb += big_offset[0]
+    yb += big_offset[1]
+    zb = zl + big_offset[2]
+
+    return (xb, yb, zb)
